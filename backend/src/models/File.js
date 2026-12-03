@@ -53,7 +53,7 @@ module.exports = (sequelize) => {
       allowNull: true
     },
     permission_type: {
-      type: DataTypes.ENUM('Building Permission', 'Addition & Extension', 'Subdivision', 'Layout'),
+      type: DataTypes.ENUM('New Building Permission', 'Addition & Extension', 'Subdivision', 'Layout'),
       allowNull: true
     },
     floors: {
