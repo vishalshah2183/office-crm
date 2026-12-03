@@ -26,7 +26,7 @@ export const CreateFilePage: React.FC = () => {
   ];
 
   const permissionTypeOptions = [
-    { value: 'Building Permission', label: 'New Building Permission' },
+    { value: 'New Building Permission', label: 'New Building Permission' },
     { value: 'Addition & Extension', label: 'Addition & Extension' },
     { value: 'Subdivision', label: 'Subdivision' },
     { value: 'Layout', label: 'Layout' },
@@ -54,7 +54,7 @@ export const CreateFilePage: React.FC = () => {
     tp_scheme_no: '',
     final_plot_no: '',
     plot_no: '',
-    permission_type: 'Building Permission',
+    permission_type: 'New Building Permission',
     floors: '',
     specific_built_up_area: '' as any,
     estimated_amount: '' as any,

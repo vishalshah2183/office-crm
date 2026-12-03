@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
-import { FolderKanban, Plus, Search, ChevronLeft, ChevronRight, Eye, Calendar, User, Trash2 } from 'lucide-react';
+import { FolderKanban, Plus, Search, ChevronLeft, ChevronRight, Eye, Calendar, User, Trash2, Printer } from 'lucide-react';
 import { fileApi } from '../../../services/fileApi';
 import { formatDate } from '../../../utils/formatters';
 import { Skeleton, TableSkeleton } from '../../../components/ui/Skeleton';
 import { EmptyState } from '../../../components/ui/EmptyState';
 import { useAuth } from '../../../app/providers/AuthContext';
+import { printBuildingPermissionSummary } from '../utils/printBuildingPermissionSummary';
 
 export const FileListPage: React.FC = () => {
   const navigate = useNavigate();
@@ -195,9 +196,20 @@ export const FileListPage: React.FC = () => {
                         to={`/files/${file.id}`}
                         className="inline-flex items-center px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors"
                       >
-                        <Eye className="w-3.5 h-3.5 mr-1 text-cyan-400" />
-                        Open Workspace
+                        {/* <Eye className="w-3.5 h-3.5 mr-1 text-cyan-400" />
+                        Open Workspace */}
+                        <Eye className="w-3.5 h-3.5  text-cyan-400" />
+                        {/* Open Workspace */}
                       </Link>
+                      {file.work_type === 'Building Permission' && <button
+                        type="button"
+                        onClick={() => printBuildingPermissionSummary(file)}
+                        title={`Print ${file.file_number}`}
+                        aria-label={`Print ${file.file_number}`}
+                        className="inline-flex items-center justify-center w-7 h-7 ml-2 rounded bg-cyan-600/10 hover:bg-cyan-600/20 text-cyan-700 border border-cyan-600/30 transition-colors"
+                      >
+                        <Printer className="w-3.5 h-3.5" />
+                      </button>}
                       {hasPermission('files', 'delete') && <button
                         type="button"
                         onClick={(event) => {
@@ -261,8 +273,8 @@ export const FileListPage: React.FC = () => {
                     key={i}
                     onClick={() => setPage(pNum)}
                     className={`w-8 h-8 rounded-lg font-semibold transition-colors text-xs ${pNum === safePage
-                        ? 'bg-cyan-600 text-white shadow-sm shadow-cyan-950/50'
-                        : 'bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 hover:text-slate-100'
+                      ? 'bg-cyan-600 text-white shadow-sm shadow-cyan-950/50'
+                      : 'bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 hover:text-slate-100'
                       }`}
                   >
                     {pNum}
